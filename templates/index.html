@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Multilingual AI Assistant{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to Multilingual AI Assistant</h1>
+
+    <p>
+        Communicate, translate and interact with artificial intelligence
+        using multiple languages.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('register') }}" class="btn">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('login') }}" class="btn secondary">
+            Login
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Our Features</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>AI Chat</h3>
+            <p>Ask questions and receive intelligent responses.</p>
+        </div>
+
+        <div class="card">
+            <h3>Language Translation</h3>
+            <p>Translate text between different languages.</p>
+        </div>
+
+        <div class="card">
+            <h3>Voice Assistant</h3>
+            <p>Interact using voice input and speech output.</p>
+        </div>
+
+        <div class="card">
+            <h3>Chat History</h3>
+            <p>View your previously saved conversations.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

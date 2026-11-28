@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Chat History{% endblock %}
+
+{% block content %}
+
+<section class="history-container">
+
+    <h1>Chat History</h1>
+    <p>Your previous conversations with the AI assistant.</p>
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="history-card">
+
+                <div class="history-message">
+                    <p><strong>You:</strong></p>
+                    <p>{{ message.user_message }}</p>
+                </div>
+
+                <div class="history-message">
+                    <p><strong>AI Assistant:</strong></p>
+                    <p>{{ message.bot_response }}</p>
+                </div>
+
+                <small class="history-date">
+                    {{ message.created_at }}
+                </small>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="history-empty">
+            <h3>No chat history available</h3>
+            <p>Your conversations will appear here after you chat with the AI assistant.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('chat') }}" class="btn">
+        Start New Chat
+    </a>
+
+</section>
+
+{% endblock %}
+

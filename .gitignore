@@ -1,0 +1,17 @@
+.venv/
+venv/
+.venv.zip
+__pycache__/
+*.pyc
+.env
+*.db
+models/
+*.joblib
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+.vscode/
+.idea/
+.pytest_cache/

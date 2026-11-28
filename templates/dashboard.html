@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <h1>Welcome, {{ session.get('username') }}!</h1>
+
+    <p>Select a feature to continue.</p>
+
+    <div class="grid">
+
+        <a href="{{ url_for('chat') }}" class="card">
+            <h2>AI Chat</h2>
+            <p>Chat with the AI assistant.</p>
+        </a>
+
+        <a href="{{ url_for('translate') }}" class="card">
+            <h2>Translation</h2>
+            <p>Translate between languages.</p>
+        </a>
+
+        <a href="{{ url_for('voice') }}" class="card">
+            <h2>Voice Assistant</h2>
+            <p>Speak with the assistant.</p>
+        </a>
+
+        <a href="{{ url_for('history') }}" class="card">
+            <h2>Chat History</h2>
+            <p>View previous conversations.</p>
+        </a>
+
+        <a href="{{ url_for('settings') }}" class="card">
+            <h2>Settings</h2>
+            <p>Manage your preferences.</p>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

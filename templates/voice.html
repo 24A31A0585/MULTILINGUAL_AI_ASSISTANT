@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Multilingual Voice Assistant{% endblock %}
+
+{% block content %}
+
+<section class="form-container wide voice-page">
+
+    <div class="voice-header">
+        <h1>Multilingual Voice Assistant</h1>
+        <p>
+            Speak in your preferred language, ask questions,
+            and listen to AI responses.
+        </p>
+    </div>
+
+    <!-- Language Selection -->
+    <div class="language-field">
+        <label for="voiceLanguage">Select Your Language</label>
+
+        <select id="voiceLanguage">
+            <option value="English">English</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Marathi">Marathi</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+        </select>
+    </div>
+
+    <!-- Voice Recording -->
+    <div class="voice-recording">
+        <h3>Step 1: Speak Your Question</h3>
+
+        <p>Click Start Recording and speak into your microphone.</p>
+
+        <div class="voice-buttons">
+            <button
+                id="startRecording"
+                class="btn"
+                type="button">
+                Start Recording
+            </button>
+
+            <button
+                id="stopRecording"
+                class="btn secondary"
+                type="button"
+                disabled>
+                Stop Recording
+            </button>
+        </div>
+
+        <p id="voiceStatus" aria-live="polite">
+            Ready. Select a language and start speaking.
+        </p>
+    </div>
+
+    <!-- Recognized Text -->
+    <div class="voice-input-section">
+        <h3>Step 2: Recognized Text</h3>
+
+        <textarea
+            id="voiceInput"
+            rows="5"
+            placeholder="Your recognized speech will appear here. You can also type your question...">
+        </textarea>
+
+        <button
+            id="sendVoice"
+            class="btn"
+            type="button">
+            Ask AI
+        </button>
+    </div>
+
+    <!-- AI Response -->
+    <div class="voice-response-section">
+        <h3>Step 3: AI Response</h3>
+
+        <div
+            id="voiceResponse"
+            class="result"
+            aria-live="polite">
+            Your AI response will appear here.
+        </div>
+
+        <button
+            id="speakButton"
+            class="btn secondary"
+            type="button">
+            Speak AI Response
+        </button>
+    </div>
+
+</section>
+
+{% endblock %}
+

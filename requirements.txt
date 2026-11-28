@@ -1,0 +1,9 @@
+
+Flask>=3.0,<4.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+torch>=2.0
+transformers==4.53.2
+sentencepiece>=0.2.0
+sacremoses>=0.1.1
+IndicTransToolkit==1.1.2

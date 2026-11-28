@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block title %}Multilingual AI Chat{% endblock %}
+
+{% block content %}
+
+<div class="chat-page">
+
+    <div class="chat-header">
+        <h1>Multilingual AI Assistant</h1>
+        <p>
+            Chat with your AI assistant in your preferred language.
+            Select a response language and AI model to start chatting.
+        </p>
+    </div>
+
+    <!-- AI Model Selection -->
+
+    <div class="language-selection">
+
+        <label for="modelMode">
+            Choose AI Model
+        </label>
+
+        <select id="modelMode" name="model_mode">
+
+            <option value="Fast">
+                Fast - Qwen 2.5 3B
+            </option>
+
+            <option value="Quality" selected>
+                Quality - Qwen 2.5 7B
+            </option>
+
+        </select>
+
+        <p id="modelStatus" aria-live="polite">
+            Quality mode selected. Uses Qwen 2.5 7B.
+        </p>
+
+    </div>
+
+
+    <!-- Language Selection -->
+
+    <div class="language-selection">
+
+        <label for="languageSelect">
+            Select Your Response Language
+        </label>
+
+        <select id="languageSelect" name="language">
+
+            <option value="English" selected>English</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Marathi">Marathi</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+
+        </select>
+
+        <p id="languageStatus" aria-live="polite">
+            AI will reply in English.
+        </p>
+
+    </div>
+
+
+    <!-- Chat Messages -->
+
+    <div
+        id="chatMessages"
+        class="chat-messages"
+        role="log"
+        aria-live="polite"
+        aria-label="Chat conversation"
+    >
+
+        <div class="message assistant">
+            <div class="message-content">
+                Hello! Welcome to your Multilingual AI Assistant.
+                Select your preferred language and AI model and ask me anything.
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Chat Input -->
+
+    <form id="chatForm" class="chat-form">
+
+        <input
+            type="text"
+            id="messageInput"
+            name="message"
+            placeholder="Type your message here..."
+            autocomplete="off"
+            maxlength="5000"
+            required
+        >
+
+        <button
+            type="submit"
+            id="sendButton"
+        >
+            Send
+        </button>
+
+    </form>
+
+
+    <p class="chat-note">
+        Your messages and AI responses are automatically saved
+        to your chat history.
+    </p>
+
+</div>
+
+
+<!-- Language and Model Selection Status -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const languageSelect =
+        document.getElementById("languageSelect");
+
+    const languageStatus =
+        document.getElementById("languageStatus");
+
+    const modelMode =
+        document.getElementById("modelMode");
+
+    const modelStatus =
+        document.getElementById("modelStatus");
+
+
+    if (languageSelect && languageStatus) {
+
+        languageSelect.addEventListener("change", function () {
+
+            languageStatus.textContent =
+                "AI will reply in " + languageSelect.value + ".";
+
+        });
+
+    }
+
+
+    if (modelMode && modelStatus) {
+
+        modelMode.addEventListener("change", function () {
+
+            if (modelMode.value === "Fast") {
+
+                modelStatus.textContent =
+                    "Fast mode selected. Uses Qwen 2.5 3B.";
+
+            } else {
+
+                modelStatus.textContent =
+                    "Quality mode selected. Uses Qwen 2.5 7B.";
+
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}
+
+
+
+

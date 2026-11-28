@@ -1,0 +1,171 @@
+
+{% extends "base.html" %}
+
+{% block title %}Language Translator{% endblock %}
+
+{% block content %}
+
+<section class="form-container wide translation-page">
+
+    <div class="translation-header">
+        <h1>Language Translator</h1>
+        <p>
+            Translate text between Indian and international languages
+            using AI-powered translation.
+        </p>
+    </div>
+
+    <!-- Language Selection -->
+
+    <div class="translation-languages">
+
+        <div class="language-field">
+
+            <label for="sourceLanguage">Translate From</label>
+
+            <select id="sourceLanguage" name="source">
+
+                <option value="Auto Detect" selected>Auto Detect</option>
+                <option value="English">English</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Arabic">Arabic</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Chinese">Chinese</option>
+
+            </select>
+
+        </div>
+
+        <div class="language-field">
+
+            <label for="targetLanguage">Translate To</label>
+
+            <select id="targetLanguage" name="target">
+
+                <option value="English">English</option>
+                <option value="Telugu" selected>Telugu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Arabic">Arabic</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Chinese">Chinese</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- Source Text -->
+
+    <div class="translation-input">
+
+        <label for="sourceText">Enter Text</label>
+
+        <textarea
+            id="sourceText"
+            name="text"
+            rows="7"
+            maxlength="10000"
+            placeholder="Type or paste the text you want to translate..."
+        ></textarea>
+
+    </div>
+
+    <!-- Translate Button -->
+
+    <button
+        id="translateButton"
+        class="btn"
+        type="button"
+    >
+        Translate
+    </button>
+
+    <p id="translationStatus" aria-live="polite"></p>
+
+    <!-- Translation Result -->
+
+    <div class="translation-output">
+
+        <h3>Translated Text</h3>
+
+        <div
+            id="translationResult"
+            class="result"
+            aria-live="polite"
+        >
+            Your translated text will appear here.
+        </div>
+
+        <button
+            id="copyTranslation"
+            class="btn"
+            type="button"
+            disabled
+        >
+            Copy Translation
+        </button>
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const copyButton = document.getElementById("copyTranslation");
+    const translationResult = document.getElementById("translationResult");
+
+    if (copyButton && translationResult) {
+
+        copyButton.addEventListener("click", async function () {
+
+            const text = translationResult.textContent.trim();
+
+            if (!text || text === "Your translated text will appear here.") {
+                return;
+            }
+
+            try {
+
+                await navigator.clipboard.writeText(text);
+
+                copyButton.textContent = "Copied!";
+
+                setTimeout(function () {
+                    copyButton.textContent = "Copy Translation";
+                }, 2000);
+
+            } catch (error) {
+
+                console.error("Copy error:", error);
+                copyButton.textContent = "Copy failed";
+
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}
+
